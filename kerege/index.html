@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ky">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KEREGE Synak - ЖРТга даярдануу</title>
+    <meta name="description"
+        content="KEREGE Synak менен ЖРТдан 200+ балл ал. Өткөн жылдардын чыныгы тесттеринде күчүңдү сына.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="test-constructor.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- SheetJS for Excel import -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+</head>
+
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="page active">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">KEREGE</div>
+
+                    <!-- Burger Menu Button -->
+                    <button class="burger-menu" onclick="toggleMobileMenu()" aria-label="Меню">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <nav class="nav-menu">
+                        <a href="#" onclick="showHome()" class="nav-link active">Башкы бет</a>
+                        <a href="#tests" onclick="scrollToTests()" class="nav-link">Тесттер</a>
+                        <a href="#about" onclick="showAbout()" class="nav-link">Биз жөнүндө</a>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero-title">Кереге окуу борбору менен 200+ баллга жет</h1>
+                <p class="hero-subtitle">Бул тест сенин чыныгы деңгээлиңди аныктайт. Тесттен кийин эксперттер кайсы
+                    темалардан кыйналып жатканыңды аныктап консультация беришет. Тестти кантип тапшыруу тууралуу
+                    колдонмо Бул сенин 200+ баллга жеткирүүчү жардамчың.</p>
+                <button class="btn btn-primary" onclick="scrollToTests()">Тестти тандаңыз</button>
+            </div>
+        </section>
+
+        <!-- Problems Section -->
+        <section class="problems">
+            <div class="container">
+                <h2 class="section-title">Таанышпы?</h2>
+                <div id="problems-container" class="cards-grid">
+                    <!-- Default content will be replaced by JS if DB connection works -->
+                    <div class="card">
+                        <div class="card-icon">😰</div>
+                        <h3 class="card-title">Белгисиздиктен коркосуңбу?</h3>
+                        <p class="card-text">Биздин тесттер чыныгы ЖРТнын форматын толук кайталайт</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">⏰</div>
+                        <h3 class="card-title">Убакыт жетпейби?</h3>
+                        <p class="card-text">Орнотулган таймер күчтү туура бөлүштүрүүгө үйрөтөт</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📚</div>
+                        <h3 class="card-title">Кыйын темалар барбы?</h3>
+                        <p class="card-text">Алсыз жактарыңды экзаменге чейин бил, андагыдан эмес</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solution Section -->
+        <section class="solution">
+            <div class="container">
+                <h2 class="section-title">Kerege Synak - сенин ийгиликке жеткен жол картаң</h2>
+                <p class="solution-text">Бул жөн гана тест эмес. Бул сени эң алдыңкы окуу жайларга өткөрчү жол карта.
+                    Биз сенин ар жообуңду анализдеп туура жана эң натыйжалуу даярнуунун стратегиялык планын түзүп
+                    беребиз.</p>
+            </div>
+        </section>
+        <!-- Video Section -->
+        <section class="video-section" id="videos-section">
+            <div class="container">
+                <h2 class="section-title">Видео сабактар</h2>
+                <div id="videos-list" class="videos-grid">
+                    <div class="video-card" style="padding: 20px; text-align: center;">
+                        <p>Видео жүктөлүүдө...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Test Selection Section -->
+        <section class="test-selection" id="test-selection">
+            <div class="container">
+                <h2 class="section-title">Тест тандаңыз</h2>
+                <div id="tests-list" class="tests-grid">
+                    <div class="test-card loading">
+                        <p>Тесттер жүктөлүүдө...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Company Page -->
+    <div id="about-page" class="page">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">Kerege</div>
+
+                    <!-- Burger Menu Button -->
+                    <button class="burger-menu" onclick="toggleMobileMenu()" aria-label="Меню">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <nav class="nav-menu">
+                        <a href="#" onclick="showHome()" class="nav-link">Башкы бет</a>
+                        <a href="#tests" onclick="scrollToTests()" class="nav-link">Тесттер</a>
+                        <a href="#about" onclick="showAbout()" class="nav-link active">Биз жөнүндө</a>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- About Hero -->
+        <section class="about-hero">
+            <div class="container">
+                <div class="about-hero-content">
+                    <h1 class="about-title">«KEREGE» окуу даярдоо борбору</h1>
+                    <p class="about-slogan">Ийгиликке баруучу жолуң ушул жерден башталат</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section class="about-us">
+            <div class="container">
+                <h2 class="section-title">Биз жөнүндө</h2>
+                <div class="about-content">
+                    <p class="about-description">
+                        <strong>KEREGE</strong> — ОРТ/ЖРТга даярдоочу профессионал борбор. Кыргызстандын
+                        абитуриенттерине ийгиликтүү экзамен тапшырып, өлкөнүн эң мыкты жогорку окуу жайларына
+                        кирүүгө жардам берет.
+                    </p>
+                    <p class="about-description">
+                        Биздин миссия — ОРТка сапаттуу даярдалууну ар бир студентке жеткиликтүү кылуу.
+                        Биз өткөн жылдардын чыныгы тесттерин колдонобуз, натыйжаларды терең талдап, жекелештирилген
+                        сунуштарды беребиз.
+                    </p>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">2020</div>
+                        <div class="stat-label">Негизделген жыл</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label">Жылдар тажрыйба</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label">Ийгиликтүү бүтүрүүчүлөр</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">180+</div>
+                        <div class="stat-label">ОРТ орточо балл</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="team-section">
+            <div class="container">
+                <h2 class="section-title">Биздин команда</h2>
+                <p class="section-subtitle">Көп жылдык тажрыйбасы бар профессионал мугалимдер</p>
+
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-photo">
+                            <div class="team-avatar">👨‍🏫</div>
+                        </div>
+                        <h3 class="team-name">Азамат Исаков</h3>
+                        <p class="team-subject">Математика</p>
+                        <p class="team-experience">10+ жыл тажрыйба</p>
+                        <p class="team-achievement">200дөн ашуун студент 190+ балл алды</p>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-photo">
+                            <div class="team-avatar">👩‍🏫</div>
+                        </div>
+                        <h3 class="team-name">Айгүл Токтогулова</h3>
+                        <p class="team-subject">Логика жана Аналогиялар</p>
+                        <p class="team-experience">8+ жыл тажрыйба</p>
+                        <p class="team-achievement">Аналогияларды чечүүнүн уникалдуу методикасынын автору</p>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-photo">
+                            <div class="team-avatar">👨‍💼</div>
+                        </div>
+                        <h3 class="team-name">Бекжан Осмонов</h3>
+                        <p class="team-subject">Методист жана координатор</p>
+                        <p class="team-experience">12+ жыл тажрыйба</p>
+                        <p class="team-achievement">Жекелештирилген даярдануу системасын иштеп чыкты</p>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-photo">
+                            <div class="team-avatar">👩‍💻</div>
+                        </div>
+                        <h3 class="team-name">Гүлнара Асанова</h3>
+                        <p class="team-subject">Окуу жана Грамматика</p>
+                        <p class="team-experience">7+ жыл тажрыйба</p>
+                        <p class="team-achievement">ОРТтун текст тапшырмаларынын эксперти</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section">
+            <div class="container">
+                <div class="contact-content">
+                    <h2 class="section-title">Биз менен байланышыңыз</h2>
+                    <p class="contact-subtitle">Даярдалууга даарсыңбы? Биз дайым жеткиликтүүбүз!</p>
+
+                    <div class="social-links">
+                        <a href="https://instagram.com/kerege.synak" target="_blank" class="social-link instagram">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                            Instagram
+                        </a>
+                        <a href="https://wa.me/996555123456" target="_blank" class="social-link whatsapp">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                            </svg>
+                            WhatsApp
+                        </a>
+                    </div>
+
+                    <a href="tel:+996555123456" class="btn btn-primary btn-call">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 8px;">
+                            <path
+                                d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z" />
+                        </svg>
+                        Азыр чалыңыз
+                    </a>
+
+                    <p class="contact-info">+996 555 123 456</p>
+                    <p class="contact-address">Бишкек ш., Үлгүлүү көч., 123</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Lead Form Modal -->
+    <div id="lead-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLeadForm()">&times;</span>
+            <h2 class="modal-title">Ийгиликке баруучу жолду баштаңыз</h2>
+            <p class="modal-subtitle">Баштоо үчүн маалыматтарды толтур. Натыйжалардын толук анализин
+                WhatsApp аркылуу жөнөтөбүз</p>
+            <form id="lead-form" onsubmit="submitLeadForm(event)">
+                <div class="form-group">
+                    <label for="firstName">Атыңыз</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Фамилияңыз</label>
+                    <input type="text" id="lastName" name="lastName" required>
+                </div>
+                <div class="form-group">
+                    <label for="whatsapp">WhatsApp номери</label>
+                    <input type="tel" id="whatsapp" name="whatsapp" placeholder="+996 ___ __ __ __" required>
+                </div>
+
+                <!-- New Lead Generation Fields -->
+                <div class="form-group">
+                    <label for="region">Регион</label>
+                    <select id="region" name="region" required>
+                        <option value="">Регионду тандаңыз</option>
+                        <option value="Бишкек">Бишкек</option>
+                        <option value="Ош">Ош</option>
+                        <option value="Джалал-Абад">Жалал-Абад</option>
+                        <option value="Баткен">Баткен</option>
+                        <option value="Нарын">Нарын</option>
+                        <option value="Талас">Талас</option>
+                        <option value="Иссык-Куль">Ысык-Көл</option>
+                        <option value="Чуй">Чүй</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="oblast">Облус/Район</label>
+                    <input type="text" id="oblast" name="oblast" placeholder="Мисалы: Ленин району" required>
+                </div>
+                <div class="form-group">
+                    <label for="parentPhone">Ата-эненин номери</label>
+                    <input type="tel" id="parentPhone" name="parentPhone" placeholder="+996 ___ __ __ __" required>
+                </div>
+                <div class="form-group">
+                    <label for="parentName">Ата-эненин аты</label>
+                    <input type="text" id="parentName" name="parentName" placeholder="Мисалы: Айгүл Токтомушевна"
+                        required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Тестти баштоо</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Test Interface -->
+    <div id="test-page" class="page">
+        <div class="test-header">
+            <div class="container">
+                <div class="test-info">
+                    <h2 id="test-title">Тест</h2>
+                    <div class="timer" id="timer">45:00</div>
+                </div>
+            </div>
+        </div>
+        <div class="test-container">
+            <div class="test-image-section" onclick="zoomImage()" style="cursor: pointer;">
+                <img id="test-image" src="" alt="Тест">
+                <button class="zoom-btn">🔍</button>
+                <div id="image-modal" class="image-modal" onclick="closeZoom(event)">
+                    <span class="close-zoom">&times;</span>
+                    <img id="zoomed-image" src="" alt="Увеличенное изображение">
+                </div>
+            </div>
+
+            <!-- Image Navigation Controls -->
+            <div id="image-controls" class="image-controls" style="display: none;">
+                <button class="nav-btn prev-btn" onclick="prevImage()">❮ Артка</button>
+                <span id="page-counter">Бет. 1 / 1</span>
+                <button class="nav-btn next-btn" onclick="nextImage()">Алдыга ❯</button>
+            </div>
+
+            <div class="answer-section">
+                <h3>Жоопторуңузду белгилеңиз</h3>
+                <div id="answer-grid" class="answer-grid">
+                    <!-- Generated dynamically -->
+                </div>
+                <button class="btn btn-primary" onclick="submitTest()">Тестти аяктоо</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal for Lead Generation -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content success-modal-content">
+            <span class="close" onclick="closeSuccessModal()">&times;</span>
+            <div class="success-icon">🎉</div>
+            <h2 class="modal-title">Тест үчүн рахмат!</h2>
+            <p class="modal-subtitle">Натыйжалар мугалимдерибизге жөнөтүлдү.</p>
+
+            <div class="success-card">
+                <div class="card-icon">📊</div>
+                <h3>Толук талдоону алыңыз</h3>
+                <p>Натыйжалардын толук анализи жана жеке консультация алуу үчүн
+                    менеджерибиз менен байланышыңыз:</p>
+            </div>
+
+            <div class="contact-buttons">
+                <a href="https://wa.me/996555123456?text=Саламатсызбы! Мен сиздердин сайттан тест тапшырдым жана натыйжаларды алгым келет."
+                    target="_blank" class="btn btn-whatsapp">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 8px;">
+                        <path
+                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                    </svg>
+                    WhatsApp жазуу
+                </a>
+                <a href="tel:+996555123456" class="btn btn-call">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 8px;">
+                        <path
+                            d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z" />
+                    </svg>
+                    Чалуу
+                </a>
+            </div>
+
+            <button class="btn btn-secondary" onclick="closeSuccessModal()" style="margin-top: 16px; width: 100%;">
+                Башкы бетке кайтуу
+            </button>
+        </div>
+    </div>
+
+    <!-- jsPDF for Certificates -->
+
+    <!-- Admin Panel -->
+    <div id="admin-page" class="page">
+        <div class="admin-container">
+            <div class="admin-header">
+                <h1>Админ-панель Kerege</h1>
+                <button class="btn btn-secondary" onclick="redirectToLanding()">На главную</button>
+            </div>
+
+            <div id="admin-login" class="admin-login">
+                <h2>Вход в админ-панель</h2>
+                <form id="admin-login-form">
+                    <div class="form-group">
+                        <label for="admin-password">Пароль</label>
+                        <div style="position: relative;">
+                            <input type="password" id="admin-password" required style="padding-right: 45px;">
+                            <button type="button" onclick="togglePasswordVisibility()"
+                                style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 18px; padding: 5px;">
+                                <span id="password-toggle-icon">👁️</span>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Войти</button>
+                </form>
+            </div>
+
+            <div id="admin-content" class="admin-content" style="display: none;">
+
+                <!-- Admin Navigation -->
+                <div class="admin-nav">
+                    <button class="burger-btn" onclick="toggleAdminMenu()">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <h2 id="current-section-title">📊 CRM</h2>
+                </div>
+
+                <!-- Dropdown Menu -->
+                <div id="admin-menu" class="admin-menu">
+                    <button class="menu-item active" onclick="switchAdminSection('crm', '📊 CRM')">📊 Результаты
+                        студентов</button>
+                    <button class="menu-item" onclick="switchAdminSection('tests', '📝 Управление тестами')">📝
+                        Загрузить / Список тестов</button>
+                    <button class="menu-item" onclick="switchAdminSection('videos', '🎥 Видео уроки')">🎥 Видео
+                        уроки</button>
+                    <button class="menu-item" onclick="switchAdminSection('cms', '✍️ Управление текстами')">✍️ CMS
+                        (Тексты)</button>
+                    <button class="menu-item" onclick="redirectToLanding()"
+                        style="color: #E31E24; border-top: 1px solid #eee;">🚪 Выход</button>
+                </div>
+
+                <!-- 1. CRM Section -->
+                <div id="section-crm" class="admin-tab active">
+                    <div class="admin-section">
+                        <h2>Результаты студентов</h2>
+                        <div class="crm-controls" style="display: flex; gap: 10px; margin-bottom: 20px;">
+                            <input type="text" id="crm-search" placeholder="Поиск по имени или телефону..."
+                                onkeyup="filterResults()"
+                                style="padding: 10px; flex: 1; border: 1px solid #ddd; border-radius: 6px;">
+                            <button class="btn btn-primary" onclick="loadStudentResults()">Обновить</button>
+                        </div>
+                        <div class="table-container" style="overflow-x: auto;">
+                            <table id="results-table" style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="background: #f5f5f5; text-align: left;">
+                                        <th style="padding: 12px; border-bottom: 2px solid #ddd;">Дата</th>
+                                        <th style="padding: 12px; border-bottom: 2px solid #ddd;">Студент</th>
+                                        <th style="padding: 12px; border-bottom: 2px solid #ddd;">Родитель</th>
+                                        <th style="padding: 12px; border-bottom: 2px solid #ddd;">Регион</th>
+                                        <th style="padding: 12px; border-bottom: 2px solid #ddd;">Тест</th>
+                                        <th style="padding: 12px; border-bottom: 2px solid #ddd;">Балл ОРТ</th>
+                                        <th style="padding: 12px; border-bottom: 2px solid #ddd;">⚠️ Слабые темы</th>
+                                        <th style="padding: 12px; border-bottom: 2px solid #ddd;">Удалить</th>
+                                        <th style="padding: 12px; border-bottom: 2px solid #ddd;">Сертификат</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="results-body">
+                                    <!-- Populated via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Tests Section — Test Constructor -->
+                <div id="section-tests" class="admin-tab">
+
+                    <!-- ═══ TEST CONSTRUCTOR ═══ -->
+                    <div id="test-constructor-wrapper">
+
+                        <!-- Top Meta Bar -->
+                        <div class="tc-meta-bar">
+                            <input type="text" id="tc-test-name" placeholder="Название теста..."
+                                oninput="tcAutoSaveTrigger()" title="Название теста">
+                            <select id="tc-test-language" onchange="tcAutoSaveTrigger()" title="Язык теста">
+                                <option value="RU">🇷🇺 Русский</option>
+                                <option value="KG">🇰🇬 Кыргызча</option>
+                            </select>
+                            <input type="number" id="tc-test-duration" value="170" min="1" style="width:80px;"
+                                title="Длительность (мин)" oninput="tcAutoSaveTrigger()">
+                            <span style="font-size:12px;color:#999;">мин</span>
+                            <select id="tc-test-type" onchange="tcAutoSaveTrigger()" title="Тип теста">
+                                <option value="standard">Стандартный</option>
+                                <option value="math">Математика ОРТ</option>
+                                <option value="kyrgyz">Кыргызский язык</option>
+                                <option value="ort_full">ОРТ полный</option>
+                            </select>
+                            <div class="tc-spacer"></div>
+                            <div class="tc-autosave-badge" id="tc-autosave-badge">💾 Автосохранение</div>
+                            <button class="tc-btn tc-btn-import" onclick="tcOpenImport()"
+                                title="Импорт из Excel/JSON">📥 Импорт</button>
+                            <button class="tc-btn tc-btn-ghost" onclick="tcOpenPreview()">👁️ Просмотр</button>
+                            <button class="tc-btn tc-btn-success" id="tc-save-btn" onclick="tcFinalSave()">💾 Сохранить
+                                тест</button>
+                        </div>
+
+                        <!-- Import Panel (hidden by default) -->
+                        <div class="tc-import-panel" id="tc-import-panel">
+                            <div style="display:flex;justify-content:space-between;align-items:center;">
+                                <h3>📥 Импорт вопросов</h3>
+                                <button class="tc-btn tc-btn-ghost tc-btn-sm" onclick="tcOpenImport()">✕
+                                    Закрыть</button>
+                            </div>
+                            <div class="tc-import-tabs">
+                                <button class="tc-import-tab-btn active" data-imptab="excel"
+                                    onclick="tcSwitchImportTab('excel')">📊 Excel (.xlsx)</button>
+                                <button class="tc-import-tab-btn" data-imptab="json"
+                                    onclick="tcSwitchImportTab('json')">{ } JSON</button>
+                            </div>
+
+                            <div class="tc-import-tab active" id="tc-imp-excel">
+                                <p style="font-size:13px;color:#666;margin:0;">Загрузите .xlsx файл. Колонки:
+                                    <strong>text, A, B, C, D, answer, topic, weight, section, explanation</strong>
+                                </p>
+                                <div class="tc-import-drop" onclick="document.getElementById('tc-excel-input').click()">
+                                    📊 Нажмите чтобы выбрать Excel файл
+                                </div>
+                                <input type="file" id="tc-excel-input" accept=".xlsx,.xls,.csv" style="display:none"
+                                    onchange="tcHandleExcelImport(event)">
+                            </div>
+
+                            <div class="tc-import-tab" id="tc-imp-json">
+                                <p style="font-size:13px;color:#666;margin:0;">Загрузите .json файл со структурой:</p>
+                                <div class="tc-json-hint">[\n {\n "text": "Вопрос...",\n "A": "Вариант", "B":
+                                    "Вариант",\n "C": "Вариант", "D": "Вариант",\n "answer": "A",\n "topic":
+                                    "Алгебра",\n "weight": 1,\n "explanation": "Пояснение..."\n }\n]</div>
+                                <div class="tc-import-drop" onclick="document.getElementById('tc-json-input').click()">
+                                    { } Нажмите чтобы выбрать JSON файл
+                                </div>
+                                <input type="file" id="tc-json-input" accept=".json" style="display:none"
+                                    onchange="tcHandleJSONImport(event)">
+                            </div>
+                        </div>
+
+                        <!-- Bulk Action Bar -->
+                        <div class="tc-bulk-bar" id="tc-bulk-bar">
+                            <strong>✓ <span id="tc-bulk-count">0</span> выбрано</strong>
+                            <select class="tc-bulk-select" id="tc-bulk-field">
+                                <option value="">— Поле —</option>
+                                <option value="topic">Тема</option>
+                                <option value="weight">Вес (баллы)</option>
+                                <option value="section">Раздел</option>
+                                <option value="correctAnswer">Правильный ответ</option>
+                            </select>
+                            <input type="text" class="tc-bulk-select" id="tc-bulk-value" placeholder="Новое значение..."
+                                style="flex:1;max-width:200px;">
+                            <button class="tc-btn tc-btn-primary tc-btn-sm" onclick="tcApplyBulk()">✓ Применить</button>
+                            <button class="tc-btn tc-btn-ghost tc-btn-sm" onclick="tcDeselectAll()">✕ Снять
+                                выбор</button>
+                            <button class="tc-btn tc-btn-ghost tc-btn-sm" onclick="tcSelectAll()">☑ Все</button>
+                        </div>
+
+                        <!-- Body: Sidebar + Main -->
+                        <div class="tc-body">
+
+                            <!-- Sidebar -->
+                            <div class="tc-sidebar" id="tc-sidebar">
+                                <div class="tc-sidebar-header">
+                                    <span>Вопросы</span>
+                                    <span id="tc-q-count" style="font-size:12px;color:#999;">0 вопросов</span>
+                                    <button class="tc-btn tc-btn-primary tc-btn-sm" onclick="tcAddQuestion()"
+                                        title="Добавить вопрос">+ Добавить</button>
+                                </div>
+                                <div class="tc-sidebar-scroll" id="tc-sidebar-list">
+                                    <!-- Generated by JS -->
+                                </div>
+                            </div>
+
+                            <!-- Main Editor -->
+                            <div class="tc-main" id="tc-main">
+                                <div class="tc-empty-state">
+                                    <span class="tc-empty-icon">📝</span>
+                                    <h3>Конструктор тестов</h3>
+                                    <p>Выберите вопрос в списке слева или нажмите «+ Добавить»</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bulk Media Drop Zone -->
+                        <div class="admin-section" style="border-top:1px solid #e2e8f0;padding:20px;">
+                            <h3 style="margin:0 0 12px;font-size:15px;">🖼️ Медиа-менеджер — загрузить фото для всех
+                                вопросов сразу</h3>
+                            <p style="font-size:13px;color:#666;margin:0 0 12px;">Назовите файлы <code>q1.png</code>,
+                                <code>q2.png</code> ... <code>q150.png</code> и перетащите их сюда — они автоматически
+                                привяжутся к нужным вопросам.
+                            </p>
+                            <div class="tc-drop-zone" id="tc-bulk-drop"
+                                ondragover="event.preventDefault(); this.classList.add('drag-over')"
+                                ondragleave="this.classList.remove('drag-over')"
+                                ondrop="event.preventDefault(); this.classList.remove('drag-over'); tcHandleBulkInput({target:{files:event.dataTransfer.files}})"
+                                onclick="document.getElementById('tc-bulk-input').click()">
+                                <span class="tc-drop-icon">📦</span>
+                                <p>Перетащите до 150 изображений сюда</p>
+                                <small>q1.png → Вопрос 1, q2.png → Вопрос 2, ...</small>
+                            </div>
+                            <input type="file" id="tc-bulk-input" accept="image/*" multiple class="tc-drop-input"
+                                onchange="tcHandleBulkInput(event)">
+                            <div class="tc-img-preview-grid" id="tc-media-grid"></div>
+                        </div>
+                    </div>
+
+                    <!-- Published Tests List -->
+                    <div class="admin-section" style="margin-top:12px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                            <h2 style="margin:0;">Опубликованные тесты</h2>
+                            <button class="btn btn-primary" onclick="loadAdminTests()"
+                                style="padding:7px 14px;font-size:13px;">🔄 Обновить</button>
+                        </div>
+                        <div id="admin-tests-list">
+                            <p>Загрузка...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Video Section -->
+                <div id="section-videos" class="admin-tab">
+                    <div class="admin-section">
+                        <h2>Управление видео уроками</h2>
+                        <div class="admin-form-container">
+                            <form id="video-form" onsubmit="event.preventDefault(); saveVideo()">
+                                <div class="form-group">
+                                    <label>Название видео</label>
+                                    <input type="text" id="video-title" required
+                                        placeholder="Например: Разбор математики 2024">
+                                </div>
+                                <div class="form-group">
+                                    <label>Ссылка на YouTube</label>
+                                    <input type="text" id="video-url" required placeholder="https://youtu.be/...">
+                                </div>
+                                <div class="form-group">
+                                    <label>Язык</label>
+                                    <select id="video-language">
+                                        <option value="RU">Русский</option>
+                                        <option value="KG">Кыргызча</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary"
+                                    style="background-color: #E31E24;">Добавить
+                                    видео</button>
+                            </form>
+                        </div>
+                        <div id="admin-videos-list" style="margin-top: 20px;">
+                            <p>Загрузка видео...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. CMS Section -->
+                <div id="section-cms" class="admin-tab">
+                    <div class="admin-section" style="margin-top: 40px; border-top: 1px solid #eee; padding-top: 20px;">
+                        <h2>Управление текстами (CMS)</h2>
+                        <p style="color: #666; margin-bottom: 20px;">Редактирование секции "Знакомо?"</p>
+                        <div id="admin-cms-list"
+                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                            <p>Загрузка контента...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- ═══ TEST CONSTRUCTOR: Preview Modal Overlay (body-level) ═══ -->
+    <div class="tc-preview-overlay" id="tc-preview-overlay" onclick="if(event.target===this)tcClosePreview()">
+        <div class="tc-preview-modal">
+            <div class="tc-preview-header">
+                <h3>👁️ Предпросмотр вопроса</h3>
+                <div class="tc-preview-tabs">
+                    <button class="tc-preview-tab-btn active" data-pvtab="desktop"
+                        onclick="tcSwitchPreviewTab('desktop')">🖥️ Desktop</button>
+                    <button class="tc-preview-tab-btn" data-pvtab="mobile" onclick="tcSwitchPreviewTab('mobile')">📱
+                        Mobile</button>
+                </div>
+                <button class="tc-preview-close" onclick="tcClosePreview()">✕</button>
+            </div>
+            <div class="tc-preview-body" id="tc-preview-body">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Kerege</div>
+                <div class="footer-links">
+                    <a href="https://instagram.com/kerege.kg" target="_blank" class="footer-link">Instagram</a>
+                    <a href="https://wa.me/996555123456" target="_blank" class="footer-link">WhatsApp</a>
+                </div>
+                <div class="footer-contact">
+                    <p>+996 555 123 456</p>
+                    <p>info@kerege.kg</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 KEREGE. Бардык укуктар корголгон.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Scripts -->
+    <script src="ort_functions.js"></script>
+    <script src="success_modal.js"></script>
+    <script src="app.js"></script>
+    <script src="admin.js"></script>
+    <script src="test-constructor.js"></script>
+    <script src="certificate-generator.js"></script>
+</body>
+
+</html>
